@@ -14,16 +14,17 @@ if (isset($_GET['email'])) {
         if ($registrations) {
             foreach ($registrations as $row) {
                 echo "
-                <div class='glass' style='padding: 2rem; margin-bottom: 1rem; border-left: 5px solid var(--primary-neon);'>
-                    <div style='display: flex; justify-content: space-between; align-items: center;'>
-                        <div>
-                            <h3 style='color: var(--primary-neon);'>{$row['selected_sport']}</h3>
-                            <p>Status: <span style='color: " . ($row['payment_status'] == 'Completed' ? 'var(--primary-neon)' : 'orange') . ";'>{$row['payment_status']}</span></p>
+                <div class='glass' style='padding: 1.5rem; border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;'>
+                    <div>
+                        <div style='display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;'>
+                            <h3 style='color: var(--primary); font-size: 1.2rem; margin:0;'>{$row['selected_sport']}</h3>
+                            <span style='font-size: 0.7rem; color: var(--text-muted);'>" . date('d M, Y', strtotime($row['registration_date'])) . "</span>
                         </div>
-                        <div style='text-align: right;'>
-                            <p style='font-size: 0.8rem; color: var(--text-muted);'>Registered on: {$row['registration_date']}</p>
-                            <p><strong>{$row['full_name']}</strong></p>
-                        </div>
+                        <p style='margin-bottom: 0.5rem;'>Status: <span style='font-weight:bold; color: " . ($row['payment_status'] == 'Completed' ? 'var(--primary)' : '#fbbf24') . ";'>{$row['payment_status']}</span></p>
+                        <p style='font-size: 0.9rem;'><strong>{$row['full_name']}</strong></p>
+                    </div>
+                    <div style='margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);'>
+                        <p style='font-size: 0.8rem; color: var(--text-muted);'>College: {$row['college_name']}</p>
                     </div>
                 </div>";
             }

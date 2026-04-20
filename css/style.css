@@ -2,15 +2,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;600;800&display=swap');
 
 :root {
-    --primary-neon: #39FF14; /* Neon Green */
-    --secondary-neon: #00F3FF; /* Cyan */
-    --accent-neon: #FF00E5; /* Neon Pink */
-    --bg-dark: #0A0A0B;
-    --bg-card: rgba(255, 255, 255, 0.05);
-    --text-main: #FFFFFF;
-    --text-muted: #B0B0B0;
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --transition-fast: 0.3s ease;
+    --primary: #6366f1; /* Electric Indigo */
+    --primary-glow: rgba(99, 102, 241, 0.5);
+    --secondary: #818cf8; /* Lighter Indigo */
+    --accent: #c084fc; /* Soft Purple */
+    --bg-dark: #0f172a; /* Deep Navy Grey */
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --transition: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -22,16 +23,19 @@
 body {
     font-family: 'Outfit', sans-serif;
     background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(192, 132, 252, 0.1) 0px, transparent 50%);
     color: var(--text-main);
     overflow-x: hidden;
     line-height: 1.6;
+    min-height: 100vh;
 }
 
 h1, h2, h3, .brand {
     font-family: 'Montserrat', sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
 a {
@@ -68,8 +72,10 @@ nav {
 
 nav.sticky {
     padding: 1rem 5%;
-    background: rgba(10, 10, 11, 0.9);
-    border-bottom: 2px solid var(--primary-neon);
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
 }
 
 .nav-links {
@@ -88,20 +94,21 @@ nav.sticky {
 }
 
 .btn-primary {
-    background: var(--primary-neon);
-    color: black;
-    padding: 0.8rem 2rem;
-    border-radius: 5px;
-    font-weight: 800;
+    background: var(--primary);
+    color: white;
+    padding: 0.8rem 2.2rem;
+    border-radius: 8px;
+    font-weight: 600;
     border: none;
     cursor: pointer;
-    box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
-    transition: 0.3s;
+    transition: all 0.3s var(--transition);
+    box-shadow: 0 4px 15px -1px var(--primary-glow);
 }
 
 .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+    transform: translateY(-2px);
+    background: var(--secondary);
+    box-shadow: 0 8px 25px -2px var(--primary-glow);
 }
 
 /* Hero Section */
@@ -121,42 +128,16 @@ nav.sticky {
 }
 
 .hero h1 {
-    font-size: 5rem;
-    margin-bottom: 1rem;
-    background: linear-gradient(to right, var(--primary-neon), var(--secondary-neon));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: clamp(3rem, 10vw, 6rem);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+    font-weight: 900;
 }
 
 .hero p {
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
-    font-weight: 300;
-}
-
-/* Countdown Timer */
-.countdown {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 2rem;
-}
-
-.countdown-item {
-    padding: 1.5rem;
-    min-width: 100px;
-    text-align: center;
-}
-
-.countdown-item span {
-    display: block;
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--primary-neon);
-}
-
-.countdown-item label {
-    font-size: 0.8rem;
-    text-transform: uppercase;
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
     color: var(--text-muted);
 }
 
@@ -179,46 +160,81 @@ section {
 .section-title h2::after {
     content: '';
     position: absolute;
-    bottom: -10px;
+    bottom: -15px;
     left: 50%;
     transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background: var(--primary-neon);
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
 }
 
 /* Event Cards */
 .events-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+    padding: 1rem 0;
 }
 
 .event-card {
+    border-radius: 20px;
     overflow: hidden;
-    transition: 0.4s;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
     position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    border-color: rgba(99, 102, 241, 0.3);
 }
 
 .event-card img {
     width: 100%;
-    height: 250px;
+    height: 220px;
     object-fit: cover;
-    transition: 0.5s;
+    transition: 0.6s;
+    filter: grayscale(20%);
 }
 
 .event-card:hover img {
     scale: 1.1;
-    filter: brightness(0.7);
+    filter: grayscale(0%) brightness(1.1);
 }
 
 .event-content {
-    padding: 1.5rem;
+    padding: 2rem;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
 }
 
 .event-card h3 {
-    color: var(--primary-neon);
+    color: var(--text-main);
     margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.event-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.event-details p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px ridge rgba(255,255,255,0.05);
+    padding-bottom: 5px;
+}
+
+/* Dashboard Status Grid */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
 }
 
 /* Footer */
@@ -246,22 +262,6 @@ footer {
     border-top: 1px solid var(--glass-border);
     color: var(--text-muted);
     font-size: 0.9rem;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animate-up {
-    animation: fadeInUp 0.8s ease forwards;
 }
 
 /* Mobile Responsive */
